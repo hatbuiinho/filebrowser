@@ -1,0 +1,14 @@
+server:
+  # port: 80
+  sources:
+    - path: /folder
+      config:
+        defaultEnabled: true
+  database:
+    path: "data/ifilebrowser.sqlite" # or use FILEBROWSER_DATABASE_PATH env var
+    migrateFrom: "data/database.db.old"
+integrations:
+  media:
+    convert:
+      imagePreview:
+        heic: true  # Enable HEIC image preview conversion (default false)

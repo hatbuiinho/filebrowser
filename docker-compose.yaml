@@ -1,0 +1,28 @@
+services:
+  filebrowser:
+    image: gtstef/filebrowser:2-preview-5
+    container_name: filebrowser
+    restart: unless-stopped
+
+    environment:
+      FILEBROWSER_CONFIG: "data/config.yaml"
+      FILEBROWSER_ADMIN_PASSWORD: "change-me-now"
+      TZ: "Asia/Ho_Chi_Minh"
+
+    volumes:
+      # Thư mục dữ liệu bạn muốn quản lý
+      - /mnt:/folder
+
+      # Config + database
+      - ./data:/home/filebrowser/data
+
+    # ports:
+    #   - "8080:80"
+    networks:
+      - nginx_network
+
+    user: "root:root"   # chạy non-root (mặc định đã ok)
+networks:
+    nginx_network:
+        name: nginx_network
+        external: true
