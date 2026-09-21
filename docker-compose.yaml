@@ -1,6 +1,6 @@
 services:
   filebrowser:
-    image: gtstef/filebrowser:2-preview-5
+    image: gtstef/filebrowser:2.0.7-beta
     container_name: filebrowser
     restart: unless-stopped
 
